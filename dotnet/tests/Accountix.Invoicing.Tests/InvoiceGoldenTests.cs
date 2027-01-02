@@ -252,10 +252,6 @@ public class InvoiceGoldenTests
         return lines;
     }
 
-    private static string Redesigned(string line) => Regex.Replace(line, @"(perf-tick[^>]*>)(\(?)(\d+),000(?=\)?<)", "$1$2$3K")
-        .Replace("gross profit carries no operating costs", "not profit: stock still on the shelf is counted as spent").Replace("purchases and gross profit for", "purchases and the difference for")
-        .Replace("Gross profit", "Sales less purchases").Replace("% margin on ", "% of ");
-
     [ReferenceFact]
     public async Task The_dashboard_shows_the_figures_python_showed()
     {
@@ -284,8 +280,7 @@ public class InvoiceGoldenTests
             var r = await c.GetAsync(page.Replace("<L1>", label.ToString(System.Globalization.CultureInfo.InvariantCulture)));
             string html = await r.Content.ReadAsStringAsync();
             Assert.True(r.StatusCode == HttpStatusCode.OK, page);
-            // Since Python: short figures on the axis, no end label on top of them, and the third figure is named for what it is.
-            Golden.Same([.. Golden.Expected("dashboard_label", page).Where(l => !l.Contains("perf-endlab")).Select(Redesigned)], PerfLines(html), "dashboard_label / " + page);
+            Golden.Match("dashboard_label", PerfLines(html), page);
         }
     }
 

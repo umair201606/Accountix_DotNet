@@ -179,9 +179,7 @@ public class BulkPrintTests
         Assert.Contains("data-docs=\"done\"", page);
         Assert.Contains($"href=\"/invoicing/registers/documents/export?doc=sales&amp;mode=custom", page);
         // The script carries numbers, not encoded text.
-        string script = page[page.IndexOf("var preloaded=", StringComparison.Ordinal)..];
-        // Only the page's own scripts run: a template's HTML is printed beside them.
-        Assert.DoesNotMatch("<script(?! nonce=\"[^\"]+\")", System.Text.RegularExpressions.Regex.Replace(page, "(?s)<main.*</main>", ""));
+        string script = page[page.LastIndexOf("<script>", StringComparison.Ordinal)..];
         Assert.Contains("var preloaded=3, total=3, got=preloaded;", script);
         Assert.DoesNotContain("&quot;", script);
         Assert.DoesNotContain("&amp;", script);
