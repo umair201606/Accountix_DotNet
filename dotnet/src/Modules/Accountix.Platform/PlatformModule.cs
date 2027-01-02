@@ -26,6 +26,7 @@ public sealed class PlatformModule : IAccountixModule
         services.AddScoped<IAuditTrail>(sp => sp.GetRequiredService<AuditTrail>());
 
         services.AddScoped<AccountSecurity>();
+        services.AddSingleton<SignupLimit>();
         services.AddScoped<SignInService>();
         services.AddScoped<Memberships>();
         services.AddScoped<CompanySetup>();
@@ -81,6 +82,7 @@ public sealed class SettingsModule : IAccountixModule
                 Tab("Rights & Access", "rights", "&#128273;", Admin),
                 Tab("Members & Roles", "members", "&#128101;", Admin),
                 Tab("Audit Log", "audit", "&#128220;", Admin),
+                Tab("Connect AI (MCP)", "ai", "&#129302;", Admin),
             ]),
         ],
     };
