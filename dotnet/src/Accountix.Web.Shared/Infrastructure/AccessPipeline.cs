@@ -42,8 +42,7 @@ public sealed class CompanyContextMiddleware(RequestDelegate next)
         {
             int? wanted = http.Items.TryGetValue(SessionAuthHandler.SessionCompanyKey, out var c) ? c as int? : null;
             var resolved = await access.ResolveAsync(userId, wanted, http.RequestAborted);
-            // An AI stays in the company it was let into: a person who left it takes their AI along.
-            if (resolved is null || Ai.AiCaller.Of(http) is { } ai && (resolved.CompanyId != ai.CompanyId || !resolved.IsAdmin))
+            if (resolved is null)
                 http.User = new ClaimsPrincipal(new ClaimsIdentity());
             else
                 http.SetAccess(resolved);
